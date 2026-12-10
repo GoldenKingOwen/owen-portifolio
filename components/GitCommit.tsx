@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { gsap } from "@/lib/motion";
 
 /**
@@ -23,6 +23,7 @@ export function GitCommit({
 }) {
   const details = useRef<HTMLDetailsElement>(null);
   const body = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
 
   function animate(event: React.MouseEvent<HTMLElement>) {
     if (!document.documentElement.hasAttribute("data-motion")) return;
@@ -62,10 +63,16 @@ export function GitCommit({
   }
 
   return (
-    <details ref={details} className="git-commit group/commit" data-lane={lane}>
+    <details
+      ref={details}
+      className="git-commit group/commit"
+      data-lane={lane}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
       <summary
         onClick={animate}
-        className="git-commit-summary flex cursor-pointer list-none items-start gap-3 py-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        aria-expanded={open}
+        className="git-commit-summary flex min-h-11 cursor-pointer list-none items-start gap-3 py-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         <span
           aria-hidden="true"

@@ -23,8 +23,8 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Contact", href: "#contact" },
 ];
 
-const linkClass = "relative inline-flex min-h-10 items-center px-3 text-sm text-muted transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:text-foreground";
-const controlClass = "flex h-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-raised focus-visible:outline-offset-2";
+const linkClass = "relative inline-flex min-h-11 items-center px-3 text-sm text-muted transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:text-foreground";
+const controlClass = "flex h-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-raised focus-visible:outline-offset-2";
 
 export function Navbar() {
   const router = useRouter();
@@ -78,6 +78,22 @@ export function Navbar() {
     return () => window.clearTimeout(timeout);
   }, [toast]);
 
+  // Lock the page behind the menu without the usual layout jump: compensate
+  // for the scrollbar only when one exists, and restore both on close.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const body = document.body;
+    const previousOverflow = body.style.overflow;
+    const previousPadding = body.style.paddingRight;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    body.style.overflow = "hidden";
+    if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
+    return () => {
+      body.style.overflow = previousOverflow;
+      body.style.paddingRight = previousPadding;
+    };
+  }, [mobileOpen]);
+
   function navigate(href: string) {
     setNavActive(href.slice(1));
     const wasMobileOpen = mobileOpen;
@@ -98,9 +114,9 @@ export function Navbar() {
 
   return (
     <>
-      <header data-site-header data-hidden={hidden} className="site-nav fixed inset-x-3 top-3 z-50 mx-auto max-w-[min(96vw,1024px)] rounded-full border border-border bg-surface/85 shadow-lg shadow-black/5 backdrop-blur-xl">
+      <header data-site-header data-hidden={hidden} className="site-nav fixed inset-x-3 top-3 z-50 mx-auto max-w-[1024px] rounded-full border border-border bg-surface/85 shadow-lg shadow-foreground/5 backdrop-blur-xl">
         <nav aria-label="Primary" className="flex h-12 items-center justify-between gap-2 px-3 sm:px-4">
-          <Link href="/#home" onClick={(event) => { event.preventDefault(); navigate("#home"); }} className="shrink-0 text-sm font-semibold tracking-tight text-foreground sm:text-base">
+          <Link href="/#home" onClick={(event) => { event.preventDefault(); navigate("#home"); }} className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold tracking-tight text-foreground sm:text-base">
             {siteConfig.name}
           </Link>
 
@@ -115,14 +131,14 @@ export function Navbar() {
           </ul>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            <button type="button" onClick={() => setPaletteOpen(true)} className={`${controlClass} gap-2 px-3 text-xs`} aria-label="Open command palette">
+            <button type="button" onClick={() => setPaletteOpen(true)} className={`${controlClass} min-w-11 gap-2 px-3 text-xs`} aria-label="Open command palette">
               <CommandIcon size={14} aria-hidden="true" /><span className="hidden sm:inline">Commands</span><kbd className="hidden rounded border border-border px-1.5 py-0.5 font-mono text-[.625rem] sm:inline">Ctrl K / ⌘K</kbd>
             </button>
-            <a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile, opens in a new tab" className={`${controlClass} hidden w-10 lg:flex`}>
+            <a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile, opens in a new tab" className={`${controlClass} hidden w-11 lg:flex`}>
               <GithubIcon size={16} aria-hidden="true" />
             </a>
             <ThemeToggle />
-            <button ref={toggleRef} type="button" onClick={() => setMobileOpen(true)} aria-label="Open menu" aria-expanded={mobileOpen} aria-controls="mobile-menu-dialog" className={`${controlClass} w-10 lg:hidden`}>
+            <button ref={toggleRef} type="button" onClick={() => setMobileOpen(true)} aria-label="Open menu" aria-expanded={mobileOpen} aria-controls="mobile-menu-dialog" className={`${controlClass} w-11 lg:hidden`}>
               <Menu size={18} aria-hidden="true" />
             </button>
           </div>
