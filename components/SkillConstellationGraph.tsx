@@ -179,7 +179,7 @@ export default function SkillConstellationGraph({
         viewBox="0 0 760 540"
         role="img"
         aria-label="Skills constellation: Owen at the centre, categories around him, individual skills and projects linked by technology."
-        className="w-full overflow-visible rounded-ui border border-border bg-panel"
+        className="skill-graph w-full overflow-hidden rounded-ui border border-border bg-surface"
       >
         <defs>
           <filter id="skill-node-glow" x="-80%" y="-80%" width="260%" height="260%">
@@ -276,16 +276,15 @@ export default function SkillConstellationGraph({
               onPointerLeave={clickable ? () => setHovered(null) : undefined}
               onFocus={clickable ? () => setHovered(node.id) : undefined}
               onBlur={clickable ? () => setHovered(null) : undefined}
-              opacity={active ? 1 : 0.25}
               className={clickable ? "cursor-pointer outline-none" : undefined}
             >
               {node.kind === "category" && (
-                <circle cx={node.x} cy={node.y} r="10" className="fill-lake stroke-background" strokeWidth="1.5" />
+                <circle cx={node.x} cy={node.y} r="10" className="fill-lake stroke-surface" strokeWidth="1.5" opacity={active ? 1 : 0.35} />
               )}
 
               {node.kind === "skill" && node.level && (
-                <g transform={`translate(${node.x} ${node.y})`} filter={filterOn}>
-                  <circle r={RING_RADIUS} className="fill-background stroke-field" strokeWidth="1" />
+                <g transform={`translate(${node.x} ${node.y})`} filter={filterOn} opacity={active ? 1 : 0.35}>
+                  <circle r={RING_RADIUS} className="fill-surface-2 stroke-field" strokeWidth="1" />
                   {RING_FILL[node.level] === "dashed" ? (
                     <circle
                       r={RING_RADIUS}
@@ -317,9 +316,10 @@ export default function SkillConstellationGraph({
                   width="10"
                   height="10"
                   transform={`rotate(45 ${node.x} ${node.y})`}
-                  className="fill-coral stroke-background"
+                  className="fill-coral stroke-surface"
                   strokeWidth="1.5"
                   filter={filterOn}
+                  opacity={active ? 1 : 0.35}
                 />
               )}
 
@@ -343,7 +343,7 @@ export default function SkillConstellationGraph({
                     ? "pointer-events-none fill-foreground text-[11px] font-semibold"
                     : "pointer-events-none fill-muted text-[9px]"
                 }
-                stroke="var(--panel)"
+                stroke="var(--surface)"
                 strokeWidth="2.5"
                 paintOrder="stroke"
               >
@@ -358,7 +358,7 @@ export default function SkillConstellationGraph({
         {(Object.keys(RING_FILL) as SkillLevel[]).map((level) => (
           <span key={level} className="inline-flex items-center gap-2">
             <svg viewBox="0 0 20 20" className="h-[18px] w-[18px]" aria-hidden="true">
-              <circle cx="10" cy="10" r="6" className="fill-background stroke-field" strokeWidth="1" />
+              <circle cx="10" cy="10" r="6" className="fill-surface-2 stroke-field" strokeWidth="1" />
               <circle
                 cx="10"
                 cy="10"
@@ -392,7 +392,7 @@ export default function SkillConstellationGraph({
           <button
             type="button"
             onClick={() => setPinned(null)}
-            className="min-h-10 text-sm text-foreground underline underline-offset-4"
+            className="min-h-11 text-sm text-foreground underline underline-offset-4"
           >
             Clear selection
           </button>

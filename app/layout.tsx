@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -24,6 +24,14 @@ const labelFont = JetBrains_Mono({
   variable: "--font-label",
   display: "swap",
 });
+
+// `viewportFit: cover` is what makes the safe-area insets in globals.css
+// resolve to real values on notched phones; without it they are always zero.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 const homeTitle = `${siteConfig.name} | Full-Stack Software Developer in Malawi`;
 const homeDescription =
@@ -101,12 +109,14 @@ const themeInitScript = `
     if (slow) document.documentElement.setAttribute('data-save-data', 'true');
     if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && !low && !slow) {
       document.documentElement.setAttribute('data-motion', 'pending');
-      // The opening sequence plays once per session. Its markup is already in the
-      // server HTML; this attribute is what makes it visible before first paint,
-      // so the homepage never flashes behind it.
+      // The opening sequence plays once per session, but never on a coarse
+      // pointer or a constrained connection: there it would delay the LCP
+      // hero for no benefit. Its markup is already in the server HTML; the
+      // attribute is what makes it visible before first paint.
       var played = false;
       try { played = sessionStorage.getItem('portfolioIntroPlayed') === '1'; } catch (e) {}
-      if (!played) document.documentElement.setAttribute('data-intro', 'pending');
+      var coarse = window.matchMedia('(pointer: coarse)').matches;
+      if (!played && !coarse) document.documentElement.setAttribute('data-intro', 'pending');
     }
   } catch (e) {}
 })();

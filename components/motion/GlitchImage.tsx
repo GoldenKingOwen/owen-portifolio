@@ -81,7 +81,7 @@ export function GlitchImage({
     <div
       ref={root}
       data-glitch="idle"
-      className={cn("glitch relative overflow-hidden rounded-ui bg-panel", className)}
+      className={cn("glitch relative overflow-hidden rounded-ui bg-surface-2", className)}
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") burst();
       }}

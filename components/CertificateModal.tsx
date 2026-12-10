@@ -120,7 +120,7 @@ export function CertificateModal({ certification, onClose }: CertificateModalPro
       <div
         aria-hidden="true"
         onClick={requestClose}
-        className="absolute inset-0 bg-black/60"
+        className="absolute inset-0 bg-scrim"
       />
 
       <div

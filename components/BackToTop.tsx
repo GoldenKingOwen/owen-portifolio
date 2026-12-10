@@ -50,7 +50,7 @@ export function BackToTop() {
       type="button"
       onClick={toTop}
       aria-label="Back to top"
-      className="back-to-top group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="back-to-top group relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <svg viewBox="0 0 40 40" className="absolute h-11 w-11" aria-hidden="true" fill="none">
         <circle cx="20" cy="20" r={RADIUS} className="stroke-border" strokeWidth="1.5" />

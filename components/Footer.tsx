@@ -5,7 +5,7 @@ import { LocalTime } from "@/components/LocalTime";
 import { BackToTop } from "@/components/BackToTop";
 
 const linkClass =
-  "inline-flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:text-foreground hover:underline";
+  "inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-muted underline-offset-4 hover:text-foreground hover:underline";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -15,7 +15,7 @@ export function Footer() {
       <div className="flag-rule" aria-hidden="true">
         <span /><span /><span />
       </div>
-      <div className="py-8">
+      <div className="pt-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <p data-footer-wordmark="" aria-hidden="true" className="footer-wordmark mb-8 text-center font-display text-[clamp(2.5rem,11vw,8rem)] leading-none tracking-tight">OWEN MATOLA</p>
       </div>

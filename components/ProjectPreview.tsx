@@ -21,7 +21,7 @@ export function ProjectPreview({ project, lead = false }: { project: Project; le
     <div
       style={{ viewTransitionName: `project-media-${project.slug}` }}
       className={cn(
-        "relative overflow-hidden border-b border-border bg-panel",
+        "relative overflow-hidden border-b border-border bg-surface-2",
         lead ? "aspect-[16/9]" : "aspect-[16/10]"
       )}
     >
@@ -39,7 +39,7 @@ export function ProjectPreview({ project, lead = false }: { project: Project; le
           <div aria-hidden="true" className="media-sheen absolute inset-0" />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/10"
+            className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-foreground/10"
           />
         </>
       ) : (
@@ -47,8 +47,8 @@ export function ProjectPreview({ project, lead = false }: { project: Project; le
       )}
 
       {project.previewNote && (
-        <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-ui bg-panel/85 px-2 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-panel-ink backdrop-blur-[2px]">
-          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-panel-accent" />
+        <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-ui bg-surface/90 px-2 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-foreground backdrop-blur-[2px]">
+          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />
           {project.previewNote}
         </span>
       )}
@@ -66,7 +66,7 @@ function BrandedPlate({ project, index, lead }: { project: Project; index: strin
   const title = project.previewTitle ?? project.name;
 
   return (
-    <div className="absolute inset-0 flex flex-col justify-between p-5 text-panel-ink sm:p-6">
+    <div className="absolute inset-0 flex flex-col justify-between p-5 text-foreground sm:p-6">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.16]"
@@ -74,8 +74,8 @@ function BrandedPlate({ project, index, lead }: { project: Project; index: strin
           backgroundImage:
             "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
           backgroundSize: "28px 28px",
-          maskImage: "radial-gradient(120% 100% at 15% 100%, #000 20%, transparent 78%)",
-          WebkitMaskImage: "radial-gradient(120% 100% at 15% 100%, #000 20%, transparent 78%)",
+          maskImage: "radial-gradient(120% 100% at 15% 100%, var(--mask-opaque) 20%, transparent 78%)",
+          WebkitMaskImage: "radial-gradient(120% 100% at 15% 100%, var(--mask-opaque) 20%, transparent 78%)",
         }}
       />
       <span
@@ -83,7 +83,7 @@ function BrandedPlate({ project, index, lead }: { project: Project; index: strin
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--panel-accent) 22%, transparent), transparent 62%)",
+            "radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--accent) 22%, transparent), transparent 62%)",
         }}
       />
 
@@ -97,26 +97,26 @@ function BrandedPlate({ project, index, lead }: { project: Project; index: strin
         <span
           key={pos}
           aria-hidden="true"
-          className={cn("pointer-events-none absolute h-3 w-3 border-panel-ink/35", pos)}
+          className={cn("pointer-events-none absolute h-3 w-3 border-foreground/35", pos)}
         />
       ))}
 
-      <div className="relative flex items-start justify-between gap-4 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-panel-ink/65">
+      <div className="relative flex items-start justify-between gap-4 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-muted">
         <span className="tabular">{index} / {String(projects.length).padStart(2, "0")}</span>
-        <span className="text-panel-accent">{project.status}</span>
+        <span className="text-accent">{project.status}</span>
       </div>
 
       <div className="relative max-w-[26ch]">
-        <span aria-hidden="true" className="block h-0.5 w-8 bg-panel-accent" />
+        <span aria-hidden="true" className="block h-0.5 w-8 bg-accent" />
         <p
           className={cn(
-            "mt-3 font-semibold leading-tight tracking-tight text-panel-ink",
+            "mt-3 font-semibold leading-tight tracking-tight text-foreground",
             lead ? "text-2xl sm:text-4xl" : "text-xl sm:text-2xl"
           )}
         >
           {title}
         </p>
-        <p className="mt-3 font-mono text-[0.625rem] uppercase leading-relaxed tracking-[0.16em] text-panel-ink/60">
+        <p className="mt-3 font-mono text-[0.625rem] uppercase leading-relaxed tracking-[0.16em] text-muted">
           {project.technologies.slice(0, 3).join(" / ")}
         </p>
       </div>

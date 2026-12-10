@@ -177,16 +177,16 @@ export function Contact() {
               window.location.href = `mailto:${siteConfig.email}`;
             }
           }}
-          className="relative min-h-12 overflow-hidden rounded-ui border border-field bg-panel px-4 text-left text-sm text-foreground hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="relative flex min-h-12 flex-col justify-center overflow-hidden rounded-ui border border-field bg-surface-2 px-4 text-left text-sm text-foreground hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {ripple > 0 && <span key={ripple} aria-hidden="true" className="copy-ripple" />}
           <span className="block font-mono text-[0.625rem] uppercase tracking-wider text-muted">Email</span>
           {copied ? "Copied" : "Copy address"}
         </button>
-        <ExternalLink href={getWhatsAppLink(siteConfig.whatsapp)} className="min-h-12 rounded-ui border border-field bg-panel px-4 py-2 text-sm text-foreground hover:border-accent">
+        <ExternalLink href={getWhatsAppLink(siteConfig.whatsapp)} className="flex min-h-12 flex-col justify-center rounded-ui border border-field bg-surface-2 px-4 py-2 text-sm text-foreground hover:border-accent">
           <span className="block font-mono text-[0.625rem] uppercase tracking-wider text-muted">WhatsApp</span>Open chat
         </ExternalLink>
-        <a href="/cv/Owen-Matola-CV.pdf" download className="min-h-12 rounded-ui border border-field bg-panel px-4 py-2 text-sm text-foreground hover:border-accent">
+        <a href="/cv/Owen-Matola-CV.pdf" download className="flex min-h-12 flex-col justify-center rounded-ui border border-field bg-surface-2 px-4 py-2 text-sm text-foreground hover:border-accent">
           <span className="block font-mono text-[0.625rem] uppercase tracking-wider text-muted">CV</span>PDF · 1 page
         </a>
       </div>
@@ -194,25 +194,25 @@ export function Contact() {
 
       {/* A plain list of channels. */}
       <ul data-reveal="" className="mt-10 max-w-[34rem] border-t border-border text-sm">
-        <li className="grid grid-cols-[7rem_1fr] items-center gap-4 border-b border-border">
+        <li className="grid grid-cols-1 gap-1 border-b border-border py-2 sm:grid-cols-[7rem_1fr] sm:items-center sm:gap-4">
           <span className="text-muted">Email</span>
           <a href={`mailto:${siteConfig.email}`} className={channelLink}>
             {siteConfig.email}
           </a>
         </li>
-        <li className="grid grid-cols-[7rem_1fr] items-center gap-4 border-b border-border">
+        <li className="grid grid-cols-1 gap-1 border-b border-border py-2 sm:grid-cols-[7rem_1fr] sm:items-center sm:gap-4">
           <span className="text-muted">GitHub</span>
           <ExternalLink href={siteConfig.githubUrl} className={channelLink}>
             {siteConfig.githubUsername}
           </ExternalLink>
         </li>
-        <li className="grid grid-cols-[7rem_1fr] items-center gap-4 border-b border-border">
+        <li className="grid grid-cols-1 gap-1 border-b border-border py-2 sm:grid-cols-[7rem_1fr] sm:items-center sm:gap-4">
           <span className="text-muted">WhatsApp</span>
           <ExternalLink href={getWhatsAppLink(siteConfig.whatsapp)} className={channelLink}>
             {siteConfig.whatsapp}
           </ExternalLink>
         </li>
-        <li className="grid grid-cols-[7rem_1fr] items-center gap-4 border-b border-border">
+        <li className="grid grid-cols-1 gap-1 border-b border-border py-2 sm:grid-cols-[7rem_1fr] sm:items-center sm:gap-4">
           <span className="text-muted">CV</span>
           <a href="/cv/Owen-Matola-CV.pdf" download className={channelLink}>
             Download CV (PDF)

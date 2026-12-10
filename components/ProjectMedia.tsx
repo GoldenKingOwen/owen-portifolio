@@ -35,7 +35,7 @@ export function ProjectMedia({ project }: { project: Project }) {
           </span>
           <span className="project-media-url">{liveHost}</span>
         </div>
-        <div className="relative aspect-[16/10] overflow-hidden border-t border-border bg-panel">
+        <div className="relative aspect-[16/10] overflow-hidden border-t border-border bg-surface-2">
           {project.image ? (
             <Image
               src={project.image}
@@ -47,7 +47,7 @@ export function ProjectMedia({ project }: { project: Project }) {
           ) : (
             <ProjectBlueprint slug={project.slug} />
           )}
-          <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/10" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-foreground/10" />
         </div>
       </div>
       {project.previewNote && (
