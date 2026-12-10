@@ -6,7 +6,13 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "qa": "npm run build && npm run qa:test",
+    "qa:test": "npm run qa:colors && playwright test",
+    "qa:update": "npm run qa:colors && playwright test --update-snapshots",
+    "qa:colors": "node qa/scripts/scan-colors.mjs",
+    "qa:report": "node qa/scripts/capture.mjs",
+    "qa:evidence": "node qa/scripts/evidence.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -21,6 +27,7 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@playwright/test": "1.62.1",
     "@tailwindcss/postcss": "^4",
     "@types/d3-force": "^3.0.10",
     "@types/node": "^20",
