@@ -140,7 +140,23 @@ export default function MotionEffects({ pathname }: { pathname: string }) {
 
       // Fonts can change line breaks and so section positions; refresh once they settle.
       if (document.fonts?.status === "loading") document.fonts.ready.then(() => ScrollTrigger.refresh());
+
+      // Resize, rotation and the mobile browser chrome all move trigger points.
+      // Debounce so a drag-resize cannot refresh on every frame.
+      let refreshTimer: number | undefined;
+      const refresh = () => {
+        window.clearTimeout(refreshTimer);
+        refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 160);
+      };
+      window.addEventListener("resize", refresh, { passive: true });
+      window.addEventListener("orientationchange", refresh);
       performance.measure("motion:spy", { start: t0, end: performance.now() });
+
+      return () => {
+        window.clearTimeout(refreshTimer);
+        window.removeEventListener("resize", refresh);
+        window.removeEventListener("orientationchange", refresh);
+      };
     },
     { dependencies: [pathname], revertOnUpdate: true }
   );
@@ -158,9 +174,9 @@ export default function MotionEffects({ pathname }: { pathname: string }) {
 
       let cancelled = false;
       const mm = createMotionContexts((conditions) => {
-          const { reduce, tablet, desktop } = conditions;
+          const { reduce, tablet, desktop, coarse } = conditions;
           const small = tablet || !desktop;
-          const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+          const fine = !coarse && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
           if (reduce) {
             // The preference changed mid-session: show everything now, stop hiding.
@@ -270,7 +286,7 @@ export default function MotionEffects({ pathname }: { pathname: string }) {
             const ruleTarget = rule && !rule.hasAttribute("data-revealed") ? rule : null;
             if (!headTarget && !ruleTarget) return;
             const id = section.id;
-            const headFrom = SECTION_HEAD[id] ?? { x: 0, y: 14 };
+            const headFrom = small ? { x: 0, y: 14 } : (SECTION_HEAD[id] ?? { x: 0, y: 14 });
             const targets = track([...(headTarget ? [headTarget] : []), ...(ruleTarget ? [ruleTarget] : [])]);
 
             const tl = gsap.timeline({
@@ -292,7 +308,10 @@ export default function MotionEffects({ pathname }: { pathname: string }) {
           // Section content: one batch per section, with its own direction and
           // stagger. Elements with a more specific choreography are excluded.
           qa("[data-section]").forEach((section) => {
-            const cfg = SECTION_REVEAL[section.id] ?? { x: 0, y: 20, stagger: MOTION.stagger.card };
+            const configured = SECTION_REVEAL[section.id] ?? { x: 0, y: 20, stagger: MOTION.stagger.card };
+            // On phones and tablets, enter vertically: a horizontal pre-state
+            // can make the document wider than the viewport before it animates.
+            const cfg = small ? { ...configured, x: 0, y: 18 } : configured;
             const items = track(
               Array.from(section.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed])")).filter(
                 (el) =>
@@ -354,7 +373,7 @@ export default function MotionEffects({ pathname }: { pathname: string }) {
               once: true,
               onEnter: (batch) =>
                 gsap.to(batch, {
-                  x: 0,
+                  ...(small ? { y: 0 } : { x: 0 }),
                   duration: MOTION.section.reveal,
                   ease: EASE,
                   stagger: MOTION.stagger.list,
@@ -366,7 +385,7 @@ export default function MotionEffects({ pathname }: { pathname: string }) {
           const aboutLead = track(qa("[data-about-lead]:not([data-revealed])"));
           if (aboutLead.length) {
             gsap.to(aboutLead, {
-              x: 0,
+              ...(small ? { y: 0 } : { x: 0 }),
               duration: 0.8,
               ease: EASE,
               scrollTrigger: { trigger: aboutLead[0], start: "top 86%", once: true },
@@ -583,10 +602,11 @@ export default function MotionEffects({ pathname }: { pathname: string }) {
                 onEnter: (batch) =>
                   gsap.fromTo(
                     batch,
-                    { opacity: 0, x: isEducation ? -18 : 18 },
+                    { opacity: 0, x: small ? 0 : isEducation ? -18 : 18, y: small ? 14 : 0 },
                     {
                       opacity: 1,
                       x: 0,
+                      y: 0,
                       duration: MOTION.section.card,
                       ease: EASE,
                       stagger: small ? 0.05 : MOTION.stagger.card,

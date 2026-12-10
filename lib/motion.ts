@@ -21,7 +21,7 @@ export const MOTION = {
 } as const;
 export const EASE = MOTION.ease.enter;
 
-export type MotionConditions = { reduce: boolean; tablet: boolean; desktop: boolean };
+export type MotionConditions = { reduce: boolean; tablet: boolean; desktop: boolean; coarse: boolean };
 
 export function createMotionContexts(
   callback: (conditions: MotionConditions) => void | (() => void),
@@ -32,6 +32,7 @@ export function createMotionContexts(
     reduce: "(prefers-reduced-motion: reduce)",
     tablet: "(max-width: 1023px)",
     desktop: "(min-width: 1024px)",
+    coarse: "(pointer: coarse)",
   }, (context) => callback(context.conditions as MotionConditions));
   return media;
 }
