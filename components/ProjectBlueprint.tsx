@@ -8,15 +8,15 @@
  */
 export function ProjectBlueprint({ slug }: { slug: string }) {
   return (
-    <div className="absolute inset-0 text-panel-ink" aria-hidden="true">
+    <div className="absolute inset-0 text-foreground" aria-hidden="true">
       <div
         className="absolute inset-0 opacity-[0.14]"
         style={{
           backgroundImage:
             "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
           backgroundSize: "24px 24px",
-          maskImage: "radial-gradient(130% 110% at 20% 100%, #000 30%, transparent 78%)",
-          WebkitMaskImage: "radial-gradient(130% 110% at 20% 100%, #000 30%, transparent 78%)",
+          maskImage: "radial-gradient(130% 110% at 20% 100%, var(--mask-opaque) 30%, transparent 78%)",
+          WebkitMaskImage: "radial-gradient(130% 110% at 20% 100%, var(--mask-opaque) 30%, transparent 78%)",
         }}
       />
       <svg

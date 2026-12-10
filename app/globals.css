@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
+/* The theme toggle writes data-theme on <html>. Tailwind's dark: variant must
+   follow that attribute, never the OS preference on its own. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* Signal from Lilongwe: a field instrument against a rising sun. */
 @theme inline {
+  /* Semantic colour API. Components use these names, never raw colours. */
+  --color-bg: var(--bg);
   --color-background: var(--bg);
   --color-raised: var(--bg-raised);
   --color-raised-hover: var(--bg-raised-hover);
+  --color-text: var(--text);
   --color-foreground: var(--ink);
+  --color-text-muted: var(--text-muted);
   --color-muted: var(--ink-muted);
+  --color-line: var(--line);
   --color-border: var(--rule-ui);
   --color-field: var(--rule-strong);
   --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
   --color-accent-ink: var(--accent-ink);
+  --color-text-on-accent: var(--accent-ink);
   --color-panel: var(--panel);
   --color-panel-ink: var(--panel-ink);
   --color-panel-accent: var(--panel-accent);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-text-on-inverse: var(--text-on-inverse);
   --color-danger: var(--danger);
   --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-focus: var(--focus);
   --color-sun: var(--sun);
   --color-coral: var(--coral);
   --color-lake: var(--lake);
+  --color-scrim: var(--scrim);
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), Georgia, serif;
@@ -40,9 +57,11 @@
   --radius-ui: 3px;
 }
 
-/* Fixed header height; used for anchor offsets. */
+/* Fixed header height; used for anchor offsets. Notched phones add the
+   safe-area inset, which viewport-fit=cover makes non-zero. */
 :root {
   --header-h: 4rem;
+  --safe-top: env(safe-area-inset-top, 0px);
 }
 
 :root,
@@ -51,22 +70,33 @@
   --bg-raised: #fffdf8;
   --bg-raised-hover: #eee8dc;
   --ink: #14201f;
-  --ink-muted: #5b6b68;
+  --ink-muted: #52625f;
   --rule: rgba(20, 32, 31, .12);
   --rule-strong: #65726f;
-  --sun: #a95000;
-  --coral: #c2410c;
-  --lake: #0f766e;
+  --sun: #8f4300;
+  --coral: #b23a0a;
+  --lake: #0d6b64;
   --accent: var(--lake);
+  --accent-2: var(--coral);
+  --accent-3: var(--lake);
   --accent-ink: #ffffff;
   --panel: #14201f;
   --panel-ink: #fffdf8;
   --panel-accent: #65d7c7;
-  --danger: #b42318;
-  --success: #16713c;
+  --danger: #a11b12;
+  --success: #12602f;
+  --warning: #7a4a00;
+  --focus: #8f4300;
   --surface: #fffdf8;
   --surface-2: #eee8dc;
-  --rule-ui: #7a827f;
+  --surface-inverse: #14201f;
+  --text-on-inverse: #fffdf8;
+  --rule-ui: #6f7875;
+  --line: var(--rule);
+  --text: var(--ink);
+  --text-muted: var(--ink-muted);
+  --scrim: rgba(20, 32, 31, .52);
+  --mask-opaque: #000;
   --sky-dawn: rgba(217, 115, 13, .075);
   --sky-midday: rgba(15, 118, 110, .055);
   --sky-dusk: rgba(109, 88, 160, .045);
@@ -85,15 +115,26 @@
   --coral: #ff6b3d;
   --lake: #3cc8b4;
   --accent: var(--lake);
+  --accent-2: var(--coral);
+  --accent-3: var(--lake);
   --accent-ink: #0b1215;
   --panel: #172429;
   --panel-ink: #e8efea;
   --panel-accent: #3cc8b4;
   --danger: #ff887d;
   --success: #69d99a;
+  --warning: #ffd166;
+  --focus: #ffb547;
   --surface: #111c20;
   --surface-2: #172429;
+  --surface-inverse: #e8efea;
+  --text-on-inverse: #0b1215;
   --rule-ui: #687579;
+  --line: var(--rule);
+  --text: var(--ink);
+  --text-muted: var(--ink-muted);
+  --scrim: rgba(0, 0, 0, .62);
+  --mask-opaque: #000;
   --sky-dawn: rgba(255, 181, 71, .09);
   --sky-midday: rgba(60, 200, 180, .065);
   --sky-dusk: rgba(120, 118, 200, .055);
@@ -114,11 +155,27 @@ html {
 }
 
 body {
+  max-width: 100%;
   background-color: transparent;
   color: var(--ink);
   font-feature-settings: "ss01", "cv11";
   text-rendering: optimizeLegibility;
   caret-color: var(--accent);
+}
+
+/* Media can never push a column wider than its container. */
+img,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Long unbroken strings (emails, URLs, hashes) wrap instead of widening the page. */
+a[href^="mailto:"],
+a[href^="http"],
+.tabular {
+  overflow-wrap: anywhere;
 }
 
 /* Global atmosphere stays above the page colour but behind semantic content. */
@@ -266,12 +323,12 @@ html[data-sky="dusk"] { --sky-wash: var(--sky-dusk); }
 
 /* Sections and keyboard focus both land below the fixed header. */
 html {
-  scroll-padding-top: var(--header-h);
+  scroll-padding-top: calc(var(--header-h) + var(--safe-top));
   background: var(--bg);
 }
 
 section[id] {
-  scroll-margin-top: var(--header-h);
+  scroll-margin-top: calc(var(--header-h) + var(--safe-top));
 }
 
 h1,
@@ -429,6 +486,15 @@ html[data-motion] [data-about-lead]:not([data-revealed]) {
 
 html[data-motion] [data-about-portrait]:not([data-revealed]) {
   clip-path: inset(0 0 100% 0);
+}
+
+/* Phones and tablets enter vertically only: a hidden horizontal pre-state is
+   still a scrollable overflow, even before the animation starts. */
+@media (max-width: 1023px) {
+  html[data-motion] [data-reveal-soft]:not([data-revealed]),
+  html[data-motion] [data-about-lead]:not([data-revealed]) {
+    transform: translateY(12px);
+  }
 }
 
 /* Skills: groups rise together, category rules draw after their group. */
@@ -835,6 +901,7 @@ html[data-intro] [data-intro-root] {
 /* ── Project sheets: sticky stack and browser-framed media ─────────────── */
 .project-panel {
   isolation: isolate;
+  box-shadow: 0 24px 60px -50px color-mix(in oklch, var(--ink) 50%, transparent);
 }
 
 @media (min-width: 1024px) {
@@ -985,14 +1052,26 @@ html[data-intro] [data-intro-root] {
   transform: translate(-50%, calc(var(--sun-rise) + var(--sun-scroll)));
 }
 .hero-sun::after { position: absolute; right: -12vw; bottom: 30%; left: -12vw; border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); content: ""; }
+@media (max-width: 767px) {
+  /* The horizon line is decorative; at 320px a 12vw overhang crosses the page edge. */
+  .hero-sun::after { right: -2rem; left: -2rem; }
+}
 .portrait-window { transform-style: preserve-3d; box-shadow: 0 1.25rem 3.5rem -2rem color-mix(in srgb, var(--ink) 45%, transparent); }
 .portrait-duotone { filter: url(#portrait-duotone); transition: filter .35s ease; }
 .portrait-window:hover .portrait-duotone,
 .portrait-window:focus-within .portrait-duotone { filter: none; }
 
 /* ── Floating navigation and command menu ───────────────────────────────── */
-.site-nav { transition: transform .35s ease, opacity .25s ease; }
-html[data-theme="light"] .site-nav { box-shadow: 0 12px 40px -30px rgba(20, 32, 31, .5); }
+.site-nav {
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  left: max(0.75rem, env(safe-area-inset-left));
+  transition: transform .35s ease, opacity .25s ease;
+}
+html[data-theme="light"] .site-nav { box-shadow: 0 12px 40px -30px color-mix(in oklch, var(--ink) 50%, transparent); }
+@media (max-width: 767px), (pointer: coarse) {
+  .site-nav { backdrop-filter: none; }
+}
 .site-nav[data-hidden="true"] { transform: translateY(calc(-100% - 1.25rem)); opacity: .85; }
 .nav-knight {
   position: absolute;
@@ -1009,17 +1088,23 @@ html[data-theme="light"] .site-nav { box-shadow: 0 12px 40px -30px rgba(20, 32, 
 .mobile-nav-dialog {
   position: fixed;
   inset: 0;
-  width: 100vw;
+  width: 100%;
   height: 100dvh;
-  max-width: none;
+  max-width: 100%;
   max-height: none;
   margin: 0;
-  padding: clamp(1.25rem, 5vw, 3rem);
+  padding:
+    max(clamp(1.25rem, 5vw, 3rem), env(safe-area-inset-top))
+    max(clamp(1.25rem, 5vw, 3rem), env(safe-area-inset-right))
+    max(clamp(1.25rem, 5vw, 3rem), env(safe-area-inset-bottom))
+    max(clamp(1.25rem, 5vw, 3rem), env(safe-area-inset-left));
   border: 0;
   background: var(--bg);
   color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
-.mobile-nav-dialog::backdrop { background: rgba(5, 10, 12, .58); backdrop-filter: blur(8px); }
+.mobile-nav-dialog::backdrop { background: var(--scrim); backdrop-filter: blur(8px); }
 .mobile-nav-top { display: flex; align-items: center; justify-content: space-between; }
 .mobile-nav-dialog ul { display: grid; margin: 12vh 0 0; padding: 0; list-style: none; }
 .mobile-nav-dialog li { border-bottom: 1px solid var(--rule); animation: mobile-link-in .42s both; animation-delay: calc(var(--nav-index) * 45ms); }
@@ -1027,16 +1112,38 @@ html[data-theme="light"] .site-nav { box-shadow: 0 12px 40px -30px rgba(20, 32, 
 .mobile-nav-dialog li > a { position: relative; display: block; padding: .45rem 0; color: var(--ink); font: 500 clamp(2.25rem, 10vw, 4.5rem)/1.12 var(--font-display-face), Georgia, serif; text-decoration: none; }
 .mobile-nav-dialog .nav-knight { left: auto; top: 50%; right: 1rem; font-size: 1.5rem; }
 .mobile-nav-dialog [data-active="true"] .nav-knight { animation: knight-hop .5s ease-in-out; }
-.mobile-command-link { display: flex; gap: 1rem; align-items: center; margin-top: 2rem; background: none; border: 0; color: var(--ink-muted); }
+.mobile-command-link { display: flex; min-height: 2.75rem; gap: 1rem; align-items: center; margin-top: 2rem; background: none; border: 0; color: var(--ink-muted); }
 .mobile-command-link kbd { padding: .3rem .5rem; border: 1px solid var(--rule-ui); border-radius: 999px; font: .7rem var(--font-label), monospace; }
 @keyframes mobile-link-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-.command-shell { width: min(92vw, 42rem); overflow: hidden; border: 1px solid var(--rule-ui); border-radius: 1rem; background: var(--surface); box-shadow: 0 24px 80px rgba(0, 0, 0, .28); }
-.command-overlay { position: fixed; z-index: 90; inset: 0; background: rgba(5, 10, 12, .52); backdrop-filter: blur(8px); }
-.command-content { position: fixed; z-index: 91; top: 15vh; left: 50%; transform: translateX(-50%); animation: command-open .18s ease-out both; }
+.command-shell { width: min(92%, 42rem); max-width: 100%; overflow: hidden; border: 1px solid var(--rule-ui); border-radius: 1rem; background: var(--surface); box-shadow: 0 24px 80px color-mix(in oklch, var(--ink) 28%, transparent); }
+.command-overlay { position: fixed; z-index: 90; inset: 0; background: var(--scrim); backdrop-filter: blur(8px); }
+.command-content { position: fixed; z-index: 91; top: 15vh; left: 50%; width: min(92%, 42rem); transform: translateX(-50%); animation: command-open .18s ease-out both; }
 @keyframes command-open { from { opacity: 0; transform: translateX(-50%) scale(.96); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+@media (max-width: 640px) {
+  .command-content {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    transform: none;
+    animation: command-sheet-open .22s cubic-bezier(.2, .7, .1, 1) both;
+  }
+  .command-shell {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 1rem 1rem 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .command-list { max-height: min(60dvh, 32rem); }
+  .command-overlay { backdrop-filter: none; }
+}
+@keyframes command-sheet-open { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .command-search-row { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border-bottom: 1px solid var(--rule); }
-.command-search-row input { min-width: 0; flex: 1; padding: .6rem 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: 1rem var(--font-body), sans-serif; }
+.command-search-row input { min-width: 0; min-height: 2.75rem; flex: 1; padding: .6rem 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: 1rem var(--font-body), sans-serif; }
 .command-search-row kbd { color: var(--ink-muted); font: .65rem var(--font-label), monospace; }
 .command-list { max-height: min(65vh, 32rem); overflow-y: auto; padding: .5rem; }
 .command-list [cmdk-group-heading] { padding: .65rem .7rem .35rem; color: var(--ink-muted); font: 600 .65rem var(--font-label), monospace; letter-spacing: .1em; text-transform: uppercase; }
@@ -1044,7 +1151,7 @@ html[data-theme="light"] .site-nav { box-shadow: 0 12px 40px -30px rgba(20, 32, 
 .command-list [cmdk-item][aria-selected="true"] { background: var(--surface-2); color: var(--ink); outline: 1px solid var(--rule-ui); }
 .command-list [cmdk-separator] { height: 1px; margin: .4rem .5rem; background: var(--rule); }
 .command-list [cmdk-empty] { padding: 1.5rem .75rem; color: var(--ink-muted); text-align: center; }
-.copy-toast { position: fixed; z-index: 100; right: 1rem; bottom: 1rem; max-width: min(90vw, 28rem); padding: .75rem 1rem; border: 1px solid var(--rule-ui); border-radius: .75rem; background: var(--surface); color: var(--ink); box-shadow: 0 8px 30px rgba(0,0,0,.2); opacity: 0; pointer-events: none; transform: translateY(.5rem); transition: opacity .2s, transform .2s; }
+.copy-toast { position: fixed; z-index: 100; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); max-width: min(90vw, 28rem); padding: .75rem 1rem; border: 1px solid var(--rule-ui); border-radius: .75rem; background: var(--surface); color: var(--ink); box-shadow: 0 8px 30px color-mix(in oklch, var(--ink) 20%, transparent); opacity: 0; pointer-events: none; transform: translateY(.5rem); transition: opacity .2s, transform .2s; }
 .copy-toast[data-visible="true"] { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 767px) { .section-dots { display: none; } }
@@ -1054,6 +1161,9 @@ html[data-theme="light"] .site-nav { box-shadow: 0 12px 40px -30px rgba(20, 32, 
   .copy-toast, .copy-toast[data-visible="true"] { transform: none; transition: none; }
   .command-content { animation: none; transform: translateX(-50%); }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) {
+  .command-content { transform: none; }
 }
 html[data-save-data] .availability-ping { animation: none !important; }
 html[data-save-data] .signal-cursor { display: none !important; }
@@ -1204,8 +1314,32 @@ html[data-save-data] .signal-cursor { display: none !important; }
 
 /* ── Project media: a large, consistently cropped preview ────────────────── */
 .media-plate {
-  background-color: var(--panel);
+  background-color: var(--surface-2);
 }
+
+/* ── Request Journey: the log and diagram are ordinary themed surfaces ───── */
+.journey {
+  background: var(--surface);
+  color: var(--text);
+}
+.journey-accent { color: var(--accent); }
+.journey-node[data-kind="edge"] rect { fill: var(--surface-2); stroke: var(--accent); }
+.journey-node[data-kind="service"] rect { fill: var(--surface-2); stroke: var(--rule-ui); }
+.journey-node[data-kind="store"] rect { fill: var(--surface-2); stroke: var(--accent-3); }
+.journey-node text { fill: var(--text); }
+.journey-packet { fill: var(--accent-2); }
+
+/* The marquee track may be wider than the page, but this wrapper never is. */
+.tech-marquee {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: clip;
+}
+
+/* Skill graph labels sit on the panel surface, not on a literal dark box. */
+.skill-graph { background: var(--surface); }
+.skill-graph text { paint-order: stroke; }
 
 .knight-hop { display: inline-block; transition: transform 220ms ease-out; }
 .group:hover .knight-hop, .group:focus-visible .knight-hop { transform: translate(3px, -4px); }
