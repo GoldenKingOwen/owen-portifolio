@@ -46,7 +46,7 @@ export function ProjectPanel({
       data-project-panel=""
       data-project={project.slug}
       aria-labelledby={`project-${project.slug}-title`}
-      className="project-panel rounded-ui border border-border bg-background p-5 shadow-[0_24px_60px_-50px_rgba(0,0,0,.5)] sm:p-7 lg:p-8"
+      className="project-panel rounded-ui border border-border bg-background p-5 sm:p-7 lg:p-8"
     >
       <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:items-start lg:gap-10">
         <div className="flex min-w-0 flex-col">
@@ -69,7 +69,7 @@ export function ProjectPanel({
           >
             <Link
               href={`/projects/${project.slug}`}
-              className="underline decoration-border decoration-2 underline-offset-[6px] transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="inline-block py-2 underline decoration-border decoration-2 underline-offset-[6px] transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               {project.name}
             </Link>

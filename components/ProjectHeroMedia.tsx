@@ -33,7 +33,7 @@ export function ProjectHeroMedia({ project }: { project: Project }) {
             {project.status}
           </span>
         </div>
-        <div className="relative aspect-[16/9] overflow-hidden border-t border-border bg-panel">
+        <div className="relative aspect-[16/9] overflow-hidden border-t border-border bg-surface-2">
           {project.image ? (
             <Image
               src={project.image}
@@ -47,7 +47,7 @@ export function ProjectHeroMedia({ project }: { project: Project }) {
           ) : (
             <ProjectBlueprint slug={project.slug} />
           )}
-          <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/10" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-foreground/10" />
         </div>
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted">
