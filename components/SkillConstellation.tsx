@@ -9,7 +9,7 @@ const SkillConstellationGraph = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="aspect-[19/13.5] w-full rounded-ui border border-border bg-panel" aria-hidden="true" />
+      <div className="aspect-[19/13.5] w-full rounded-ui border border-border bg-surface" aria-hidden="true" />
     ),
   },
 );
@@ -98,7 +98,7 @@ export function SkillConstellation({
                 setChosen(true);
                 setView("graph");
               }}
-              className="min-h-9 rounded-ui px-3 font-mono text-xs uppercase tracking-wider text-foreground hover:bg-raised aria-pressed:bg-raised"
+              className="min-h-11 rounded-ui px-3 font-mono text-xs uppercase tracking-wider text-foreground hover:bg-raised aria-pressed:bg-raised"
             >
               Graph
             </button>
@@ -110,7 +110,7 @@ export function SkillConstellation({
               setChosen(true);
               setView("list");
             }}
-            className="min-h-9 rounded-ui px-3 font-mono text-xs uppercase tracking-wider text-foreground hover:bg-raised aria-pressed:bg-raised"
+            className="min-h-11 rounded-ui px-3 font-mono text-xs uppercase tracking-wider text-foreground hover:bg-raised aria-pressed:bg-raised"
           >
             List
           </button>

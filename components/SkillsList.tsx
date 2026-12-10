@@ -12,7 +12,7 @@ export function SkillsList({ skills }: { skills: SkillCategory[] }) {
     <div>
       <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((group) => (
-          <section key={group.category} className="rounded-ui border border-border bg-panel p-5">
+          <section key={group.category} className="min-w-0 rounded-ui border border-border bg-surface p-5">
             <h3 className="font-semibold text-foreground">{group.category}</h3>
             <dl className="mt-3 divide-y divide-border">
               {LEVELS.map((level) => {
