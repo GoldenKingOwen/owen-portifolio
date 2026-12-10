@@ -45,14 +45,16 @@ export function TechMarquee() {
   }, [motionAllowed]);
 
   return (
-    <div className="border-y border-border bg-panel py-4" aria-label="Technologies">
+    <div className="border-y border-border bg-surface-2 py-4" aria-label="Technologies">
       {motionAllowed ? (
-        <div ref={ref} className="tech-marquee-track mx-auto flex w-max gap-6 font-mono text-xs uppercase tracking-[0.16em] text-muted" aria-hidden="true">
-          {[0, 1].map((copy) => (
-            <span key={copy} className="flex gap-6">
-              {technologies.map((technology) => <span key={technology}>{technology}<span className="ml-6 text-accent">✦</span></span>)}
-            </span>
-          ))}
+        <div className="tech-marquee">
+          <div ref={ref} className="tech-marquee-track mx-auto flex w-max gap-6 font-mono text-xs uppercase tracking-[0.16em] text-muted" aria-hidden="true">
+            {[0, 1].map((copy) => (
+              <span key={copy} className="flex gap-6">
+                {technologies.map((technology) => <span key={technology}>{technology}<span className="ml-6 text-accent">✦</span></span>)}
+              </span>
+            ))}
+          </div>
         </div>
       ) : (
         <ul className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-5 gap-y-3 px-4 font-mono text-xs uppercase tracking-[0.16em] text-muted">

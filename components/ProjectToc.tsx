@@ -85,51 +85,79 @@ export function ProjectToc({ project }: { project: Project }) {
 
   const percent = Math.round(progress);
 
+  const contents = (mobile: boolean) => (
+    <ol className={mobile ? "mt-2 border-l border-border" : "mt-5 border-l border-border"}>
+      {items.map((title) => {
+        const id = slug(title);
+        const isActive = active === id;
+        return (
+          <li key={id}>
+            <a
+              href={`#${id}`}
+              aria-current={isActive ? "location" : undefined}
+              data-toc-link=""
+              data-active={isActive}
+              className={
+                mobile
+                  ? "group/toc relative -ml-px flex min-h-11 items-center gap-2 border-l border-transparent py-2 pl-3 pr-1 text-sm text-muted transition-colors hover:text-foreground data-[active=true]:border-accent data-[active=true]:text-foreground"
+                  : "group/toc relative -ml-px flex min-h-9 items-center gap-2 border-l border-transparent py-1.5 pl-3 pr-1 text-xs text-muted transition-colors hover:text-foreground data-[active=true]:border-accent data-[active=true]:text-foreground"
+              }
+            >
+              <span
+                aria-hidden="true"
+                className="h-1 w-1 shrink-0 rounded-full bg-muted transition-colors group-data-[active=true]/toc:bg-sun"
+              />
+              {title}
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  );
+
+  const progressBar = (
+    <div
+      className="mt-2 h-0.5 w-full overflow-hidden bg-border"
+      role="progressbar"
+      aria-label="Reading progress"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={percent}
+      aria-valuetext={`${percent}% read`}
+    >
+      <span
+        className="block h-full bg-gradient-to-r from-sun to-coral transition-[width] duration-150 ease-out"
+        style={{ width: `${percent}%` }}
+      />
+    </div>
+  );
+
   return (
-    <nav aria-label="On this page" className="h-fit lg:sticky lg:top-28">
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-muted">Contents</p>
-        <p className="font-mono text-[0.625rem] tabular text-muted" aria-hidden="true">
-          {String(percent).padStart(2, "0")}%
-        </p>
-      </div>
-      <div
-        className="mt-2 h-0.5 w-full overflow-hidden bg-border"
-        role="progressbar"
-        aria-label="Reading progress"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={percent}
-        aria-valuetext={`${percent}% read`}
-      >
-        <span
-          className="block h-full bg-gradient-to-r from-sun to-coral transition-[width] duration-150 ease-out"
-          style={{ width: `${percent}%` }}
-        />
-      </div>
-      <ol className="mt-5 border-l border-border">
-        {items.map((title) => {
-          const id = slug(title);
-          const isActive = active === id;
-          return (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                aria-current={isActive ? "location" : undefined}
-                data-toc-link=""
-                data-active={isActive}
-                className="group/toc relative -ml-px flex min-h-9 items-center gap-2 border-l border-transparent py-1.5 pl-3 pr-1 text-xs text-muted transition-colors hover:text-foreground data-[active=true]:border-accent data-[active=true]:text-foreground"
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-1 w-1 shrink-0 rounded-full bg-muted transition-colors group-data-[active=true]/toc:bg-sun"
-                />
-                {title}
-              </a>
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
+    <>
+      {/* Phones get one compact, collapsible bar instead of a long list. */}
+      <details className="mb-2 rounded-ui border border-border lg:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-3 py-2 text-sm font-medium text-foreground">
+          <span>On this page</span>
+          <span className="font-mono text-[0.625rem] tabular text-muted" aria-hidden="true">
+            {String(percent).padStart(2, "0")}%
+          </span>
+        </summary>
+        <div className="px-3 pb-3">
+          {progressBar}
+          {contents(true)}
+        </div>
+      </details>
+
+      <nav aria-label="On this page" className="hidden h-fit lg:sticky lg:top-28 lg:block">
+        <div className="flex items-baseline justify-between gap-2">
+          <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-muted">Contents</p>
+          <p className="font-mono text-[0.625rem] tabular text-muted" aria-hidden="true">
+            {String(percent).padStart(2, "0")}%
+          </p>
+        </div>
+        {progressBar}
+        {contents(false)}
+      </nav>
+    </>
   );
 }

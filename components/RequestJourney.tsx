@@ -159,7 +159,7 @@ export function RequestJourney() {
 
   return (
     <section
-      className="journey mt-6 rounded-ui border border-border bg-panel p-5 sm:p-6"
+      className="journey mt-6 rounded-ui border border-border bg-surface p-4 sm:p-6"
       data-tenant={tenant}
       aria-labelledby="journey-title"
     >
@@ -188,7 +188,7 @@ export function RequestJourney() {
               type="button"
               aria-pressed={tenant === value}
               onClick={() => chooseTenant(value)}
-              className="min-h-9 rounded-ui px-3 font-mono text-xs uppercase tracking-wider text-foreground hover:bg-raised aria-pressed:bg-raised aria-pressed:text-foreground"
+              className="min-h-11 rounded-ui px-3 font-mono text-xs uppercase tracking-wider text-foreground hover:bg-raised aria-pressed:bg-surface-2 aria-pressed:text-foreground"
             >
               {value}
             </button>
@@ -196,12 +196,29 @@ export function RequestJourney() {
         </div>
       </div>
 
-      <div className="mt-5 overflow-x-auto rounded-ui border border-border bg-background">
+      {/* Phones get the node list: a 900-unit diagram scaled to 320px would make
+          its labels unreadable. The desktop diagram keeps its proportions. */}
+      <ul
+        className="mt-5 grid grid-cols-2 gap-2 sm:hidden"
+        aria-label="Request path nodes"
+      >
+        {Object.entries(POINTS).map(([id, point]) => (
+          <li
+            key={id}
+            className="flex min-w-0 items-center gap-2 rounded-ui border border-border bg-surface-2 px-2.5 py-2 font-mono text-[0.625rem] leading-snug text-foreground [overflow-wrap:anywhere]"
+          >
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+            {point.label}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-5 hidden overflow-x-auto rounded-ui border border-border bg-background sm:block">
         <svg
           viewBox="0 0 900 424"
           role="img"
           aria-label="Architecture: browser to API gateway, then identity, tenant, ticket and feedback services, PostgreSQL, RabbitMQ and notification-service, with Redis at the edge."
-          className="h-auto w-full min-w-[42rem]"
+          className="h-auto w-full"
         >
           <g aria-hidden="true">
             {CONNECTIONS.map(([from, to, dashed]) => {
@@ -233,14 +250,13 @@ export function RequestJourney() {
                     width={width}
                     height="42"
                     rx="3"
-                    className="fill-panel stroke-field"
                     strokeWidth="1"
                   />
                   <text
                     x={point.x}
                     y={point.y + 4}
                     textAnchor="middle"
-                    className="fill-foreground font-mono text-[10px]"
+                    className="font-mono text-[10px]"
                     letterSpacing="0.04em"
                   >
                     {point.label}
@@ -268,7 +284,7 @@ export function RequestJourney() {
             key={action}
             onClick={() => run(action)}
             disabled={running !== null}
-            className="min-h-10 rounded-ui border border-field px-3 text-sm text-foreground transition-colors hover:border-accent disabled:cursor-progress disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="min-h-11 rounded-ui border border-field px-3 text-sm text-foreground transition-colors hover:border-accent disabled:cursor-progress disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {action}
           </button>
@@ -276,7 +292,7 @@ export function RequestJourney() {
         <button
           type="button"
           onClick={clearJourney}
-          className="min-h-10 px-3 text-sm text-muted underline underline-offset-4"
+          className="min-h-11 px-3 text-sm text-muted underline underline-offset-4"
         >
           Clear log
         </button>
@@ -289,7 +305,7 @@ export function RequestJourney() {
         aria-live="polite"
         aria-label="Illustrative request log"
         aria-busy={running !== null}
-        className="mt-4 max-h-44 space-y-1 overflow-auto rounded-ui bg-background p-3 font-mono text-xs text-muted"
+        className="mt-4 max-h-44 space-y-1 overflow-auto rounded-ui border border-border bg-surface-2 p-3 font-mono text-xs text-foreground"
       >
         {log.length ? (
           log.map((line, index) => (
